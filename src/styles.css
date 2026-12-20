@@ -1,0 +1,130 @@
+@import "@fontsource/fraunces/latin-600.css";
+@import "@fontsource/outfit/latin-400.css";
+@import "@fontsource/outfit/latin-500.css";
+@import "@fontsource/outfit/latin-600.css";
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Outfit", "Avenir Next", sans-serif;
+  --color-ink: #14110e;
+  --color-inset: #1b1612;
+  --color-panel: #241e18;
+  --color-line: #3c342c;
+  --color-cream: #f4efe6;
+  --color-muted: #b3a38e;
+  --color-brass: #e4a04a;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--color-ink);
+    color: var(--color-cream);
+    font-family: var(--font-sans);
+  }
+
+  ::selection {
+    background: var(--color-brass);
+    color: var(--color-ink);
+  }
+}
+
+.disc {
+  position: relative;
+  width: 9rem;
+  height: 9rem;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at center, var(--color-brass) 0 27%, var(--color-ink) 28% 34%, transparent 35%),
+    repeating-radial-gradient(circle at center, var(--color-panel) 0 2px, var(--color-inset) 3px 6px);
+  box-shadow:
+    inset 0 0 0 1px var(--color-line),
+    0 16px 40px rgb(0 0 0 / 0.35);
+}
+
+.disc-mark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+}
+
+.spin {
+  animation: spin-disc 2.8s linear infinite;
+}
+
+.eq {
+  display: flex;
+  height: 1.75rem;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.eq span {
+  display: block;
+  width: 0.28rem;
+  height: 100%;
+  transform-origin: center bottom;
+  border-radius: 999px;
+  background: var(--color-brass);
+  animation: eq-bar 0.9s ease-in-out infinite;
+}
+
+.eq span:nth-child(2) { animation-delay: 0.08s; }
+.eq span:nth-child(3) { animation-delay: 0.16s; }
+.eq span:nth-child(4) { animation-delay: 0.24s; }
+.eq span:nth-child(5) { animation-delay: 0.32s; }
+.eq span:nth-child(6) { animation-delay: 0.4s; }
+.eq span:nth-child(7) { animation-delay: 0.12s; }
+.eq span:nth-child(8) { animation-delay: 0.28s; }
+.eq span:nth-child(9) { animation-delay: 0.04s; }
+.eq span:nth-child(10) { animation-delay: 0.2s; }
+.eq span:nth-child(11) { animation-delay: 0.36s; }
+.eq span:nth-child(12) { animation-delay: 0.14s; }
+
+@media (min-width: 768px) {
+  .disc-lg {
+    width: 14rem;
+    height: 14rem;
+  }
+}
+
+@keyframes spin-disc {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes eq-bar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin,
+  .eq span {
+    animation: none;
+  }
+}
